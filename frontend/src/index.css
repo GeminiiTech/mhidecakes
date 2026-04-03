@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FAF7F4;
+  --color-cream-dark: #F0EBE5;
+  --color-warm: #F5F0EB;
+  --color-chocolate: #2C2420;
+  --color-chocolate-light: #4A3F38;
+  --color-muted: #8C7E75;
+  --color-rose: #C4727F;
+  --color-rose-light: #E8B4BC;
+  --color-rose-dark: #A85A66;
+  --color-rose-50: #FDF2F4;
+  --color-gold: #C9A96E;
+  --color-gold-light: #F5ECD4;
+  --color-green: #5B9A6F;
+  --color-green-light: #EDF5F0;
+  --color-red: #C75050;
+  --color-red-light: #FCEAEA;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: var(--color-chocolate);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+/* Animations */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+.slide-in-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.slide-in-left.visible { opacity: 1; transform: translateX(0); }
+
+.slide-in-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.slide-in-right.visible { opacity: 1; transform: translateX(0); }
+
+.scale-up {
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.scale-up.visible { opacity: 1; transform: scale(1); }
+
+/* Navbar glass */
+.glass {
+  background: rgba(250, 247, 244, 0.92);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(44, 36, 32, 0.12); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(44, 36, 32, 0.22); }
+
+/* Selection */
+::selection { background: var(--color-rose); color: white; }
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.8rem 2rem; background: var(--color-chocolate); color: white;
+  font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.04em;
+  border-radius: 9999px; border: none; cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-primary:hover { background: var(--color-chocolate-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(44, 36, 32, 0.15); }
+
+.btn-outline {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.8rem 2rem; background: transparent; color: var(--color-chocolate);
+  font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.04em;
+  border-radius: 9999px; border: 1.5px solid rgba(44, 36, 32, 0.15); cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-outline:hover { border-color: var(--color-chocolate); background: var(--color-chocolate); color: white; }
+
+.btn-whatsapp {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.8rem 2rem; background: #25D366; color: white;
+  font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.04em;
+  border-radius: 9999px; border: none; cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-whatsapp:hover { background: #1fb855; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(37, 211, 102, 0.2); }
+
+/* Inputs */
+.input-field {
+  width: 100%; padding: 0.8rem 1rem; border-radius: 0.75rem;
+  border: 1px solid rgba(44, 36, 32, 0.1); font-size: 0.875rem;
+  color: var(--color-chocolate); background: white; transition: all 0.25s ease;
+}
+.input-field::placeholder { color: rgba(44, 36, 32, 0.25); }
+.input-field:focus { outline: none; border-color: var(--color-rose); box-shadow: 0 0 0 3px rgba(196, 114, 127, 0.08); }
+
+/* Section label */
+.section-label {
+  font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--color-rose);
+}
