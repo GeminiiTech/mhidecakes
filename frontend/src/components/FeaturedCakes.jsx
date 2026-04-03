@@ -17,7 +17,7 @@ export default function FeaturedCakes() {
 
   useEffect(() => {
     getProducts({ featured: true })
-      .then(({ data }) => setCakes(data.slice(0, 4)))
+      .then(({ data }) => setCakes(Array.isArray(data) ? data.slice(0, 4) : fallbackCakes))
       .catch(() => setCakes(fallbackCakes));
   }, []);
 

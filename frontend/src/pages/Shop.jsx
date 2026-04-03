@@ -36,7 +36,7 @@ export default function Shop() {
     if (activeCategory) params.category_id = activeCategory;
     if (search) params.search = search;
     getProducts(params)
-      .then(({ data }) => setProducts(data))
+      .then(({ data }) => setProducts(Array.isArray(data) ? data : fallbackProducts))
       .catch(() => {
         let filtered = fallbackProducts;
         if (activeCategory) filtered = filtered.filter(p => p.category_id === activeCategory);

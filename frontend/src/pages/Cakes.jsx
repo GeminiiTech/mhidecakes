@@ -31,7 +31,7 @@ export default function Cakes() {
 
   useEffect(() => {
     getCategories()
-      .then(({ data }) => setCategories([{ id: 0, name: 'All' }, ...data]))
+      .then(({ data }) => setCategories(Array.isArray(data) ? [{ id: 0, name: 'All' }, ...data] : fallbackCategories))
       .catch(() => {});
   }, []);
 
@@ -39,7 +39,7 @@ export default function Cakes() {
     setLoading(true);
     const params = activeCategory ? { category_id: activeCategory } : {};
     getProducts(params)
-      .then(({ data }) => setCakes(data))
+      .then(({ data }) => setCakes(Array.isArray(data) ? data : fallbackCakes))
       .catch(() => setCakes(fallbackCakes))
       .finally(() => setLoading(false));
   }, [activeCategory]);
