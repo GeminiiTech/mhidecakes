@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Instagram, Mail, Phone, MapPin } from 'lucide-react';
+import { Instagram, Mail, Phone, MapPin, Music2 } from 'lucide-react';
 
 const WHATSAPP_URL = 'https://wa.me/2348116354898?text=Hi!%20I\'d%20like%20to%20order%20a%20cake';
 
@@ -39,8 +39,11 @@ export default function Footer() {
           <div>
             <h4 className="text-[11px] font-medium tracking-[0.2em] uppercase text-white/50 mb-5">Follow</h4>
             <div className="flex gap-3">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-white/20 transition-all duration-300">
+              <a href="https://www.instagram.com/irem41779?igsh=NGdtdDg4d2p3MDVt" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-white/20 transition-all duration-300">
                 <Instagram className="w-4 h-4" strokeWidth={1.5} />
+              </a>
+              <a href="https://www.tiktok.com/@mhidescakesandsuprise1?_r=1&_t=ZS-95E1LRrwOii" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-white/20 transition-all duration-300">
+                <Music2 className="w-4 h-4" strokeWidth={1.5} />
               </a>
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-white/20 transition-all duration-300">
                 <Phone className="w-4 h-4" strokeWidth={1.5} />

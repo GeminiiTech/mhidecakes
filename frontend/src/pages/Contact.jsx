@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Phone, Mail, MapPin, Instagram, Send } from 'lucide-react';
+import { Phone, Mail, MapPin, Instagram, Send, Music2 } from 'lucide-react';
 import FadeIn from '../components/FadeIn';
 
 const WHATSAPP_URL = 'https://wa.me/2348116354898?text=Hi!%20I\'d%20like%20to%20inquire%20about%20a%20cake';
@@ -58,7 +58,7 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                <a href="https://www.instagram.com/irem41779?igsh=NGdtdDg4d2p3MDVt" target="_blank" rel="noopener noreferrer"
                   className="flex items-start gap-4 group">
                   <div className="w-11 h-11 rounded-full bg-rose-50 flex items-center justify-center flex-shrink-0">
                     <Instagram className="w-5 h-5 text-rose" strokeWidth={1.5} />
@@ -66,6 +66,17 @@ export default function Contact() {
                   <div>
                     <p className="font-semibold text-chocolate text-sm mb-0.5 group-hover:text-rose transition-colors">Instagram</p>
                     <p className="text-muted text-sm">@mhidecakes</p>
+                  </div>
+                </a>
+
+                <a href="https://www.tiktok.com/@mhidescakesandsuprise1?_r=1&_t=ZS-95E1LRrwOii" target="_blank" rel="noopener noreferrer"
+                  className="flex items-start gap-4 group">
+                  <div className="w-11 h-11 rounded-full bg-rose-50 flex items-center justify-center flex-shrink-0">
+                    <Music2 className="w-5 h-5 text-rose" strokeWidth={1.5} />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-chocolate text-sm mb-0.5 group-hover:text-rose transition-colors">TikTok</p>
+                    <p className="text-muted text-sm">@mhidescakesandsuprise1</p>
                   </div>
                 </a>
 
