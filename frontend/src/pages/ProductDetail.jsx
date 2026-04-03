@@ -59,7 +59,7 @@ export default function ProductDetail() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
           <FadeIn animation="slide-in-left">
             <div className="rounded-2xl overflow-hidden bg-white shadow-sm">
-              <img src={product.image_url} alt={product.name} className="w-full aspect-[4/5] object-cover" />
+              <img src={product.image_url} alt={product.name} className="w-full aspect-4/5 object-cover" />
             </div>
           </FadeIn>
 
