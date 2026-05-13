@@ -1,45 +1,47 @@
 import { Link } from 'react-router-dom';
 import FadeIn from './FadeIn';
+import { BirthdayIcon, WeddingIcon, AnniversaryIcon, CupcakeIcon, CustomIcon, WomensDayIcon } from './CategoryIcons';
 
-const categories = [
-  { id: 1, name: 'Birthday', image: 'https://images.unsplash.com/photo-1558636508-e0db3814bd1d?w=400' },
-  { id: 2, name: 'Wedding', image: 'https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=400' },
-  { id: 3, name: 'Cupcakes', image: 'https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?w=400' },
-  { id: 4, name: 'Pastries', image: 'https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=400' },
-  { id: 5, name: 'Custom', image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400' },
+const CATEGORIES = [
+  { id: 1, name: "Women's Day", Icon: WomensDayIcon },
+  { id: 2, name: 'Birthday',    Icon: BirthdayIcon    },
+  { id: 3, name: 'Wedding',     Icon: WeddingIcon     },
+  { id: 4, name: 'Anniversary', Icon: AnniversaryIcon },
+  { id: 5, name: 'Cupcakes',    Icon: CupcakeIcon     },
+  { id: 6, name: 'Custom',      Icon: CustomIcon      },
 ];
 
 export default function CategoryScroll() {
   return (
     <section className="py-20 sm:py-28 px-5 sm:px-8 max-w-6xl mx-auto">
       <FadeIn>
-        <div className="text-center mb-14">
-          <p className="section-label mb-3">Explore</p>
-          <h2 className="text-3xl sm:text-4xl font-heading font-bold text-chocolate">
-            Our Specialties
+        <div className="text-center mb-12">
+          <p className="eyebrow mb-2">Discover our</p>
+          <h2 className="font-display text-3xl sm:text-4xl font-medium text-ink">
+            Cake Collection
           </h2>
         </div>
       </FadeIn>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
-        {categories.map((cat, i) => (
-          <FadeIn key={cat.id} delay={i * 0.08}>
-            <Link to={`/cakes?category=${cat.id}`} className="group block">
-              <div className="relative rounded-2xl overflow-hidden aspect-[3/4]">
-                <img
-                  src={cat.image}
-                  alt={cat.name}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-chocolate/60 via-chocolate/10 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-4">
-                  <p className="text-white font-heading font-semibold text-lg">{cat.name}</p>
-                </div>
-              </div>
+      <FadeIn>
+        <div className="flex flex-wrap justify-center gap-6 sm:gap-10">
+          {CATEGORIES.map((cat) => (
+            <Link
+              key={cat.id}
+              to={`/cakes?category=${cat.id}`}
+              className="group flex flex-col items-center gap-3"
+            >
+              <span className="relative flex items-center justify-center w-[88px] h-[88px]">
+                <span className="absolute inset-0 rounded-full border-[1.5px] border-dashed border-rose/60 anim-spin-slow group-hover:border-rose" aria-hidden="true" />
+                <span className="relative w-[72px] h-[72px] rounded-full border-[1.5px] border-rose bg-white flex items-center justify-center text-rose transition-all duration-300 group-hover:bg-rose group-hover:text-white group-hover:-translate-y-1 group-hover:shadow-[0_12px_24px_-8px_rgba(236,65,128,0.45)]">
+                  <cat.Icon className="w-8 h-8 transition-transform duration-300 group-hover:scale-110" />
+                </span>
+              </span>
+              <span className="text-xs sm:text-sm font-medium text-ink">{cat.name}</span>
             </Link>
-          </FadeIn>
-        ))}
-      </div>
+          ))}
+        </div>
+      </FadeIn>
     </section>
   );
 }
