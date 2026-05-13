@@ -22,16 +22,16 @@ export default function Login() {
       <FadeIn animation="scale-up">
         <div className="w-full max-w-sm">
           <div className="text-center mb-8">
-            <p className="font-heading text-2xl font-bold text-chocolate mb-1">
+            <p className="font-display text-2xl font-bold text-ink mb-1">
               Mhide<span className="text-rose">Cakes</span>
             </p>
-            <h1 className="text-3xl font-heading font-bold text-chocolate mb-2 mt-6">Admin Login</h1>
+            <h1 className="text-3xl font-display font-bold text-ink mb-2 mt-6">Admin Login</h1>
             <p className="text-sm text-muted">Sign in to manage your store</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
             {error && (
-              <div className="p-3 bg-red-light border border-red/20 text-red text-xs text-center rounded-xl font-medium">
+              <div className="p-3 bg-blush border border-rose-deep/20 text-rose-deep text-xs text-center rounded-xl font-medium">
                 {error}
               </div>
             )}
@@ -71,7 +71,7 @@ export default function Login() {
             </button>
           </form>
 
-          <div className="mt-6 p-3 rounded-xl text-[11px] text-muted/40 text-center bg-warm border border-chocolate/5">
+          <div className="mt-6 p-3 rounded-xl text-[11px] text-muted/40 text-center bg-canvas border border-ink/5">
             Demo: admin@sweetlayers.com / admin123
           </div>
         </div>

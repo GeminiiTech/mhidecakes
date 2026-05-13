@@ -43,7 +43,7 @@ export default function Admin() {
   if (loading) {
     return (
       <div className="pt-28 min-h-screen flex items-center justify-center">
-        <div className="animate-pulse text-muted/30 font-heading font-semibold text-xl">Loading...</div>
+        <div className="animate-pulse text-muted/30 font-display font-semibold text-xl">Loading...</div>
       </div>
     );
   }
@@ -54,10 +54,10 @@ export default function Admin() {
         <FadeIn>
           <div className="flex items-center justify-between mb-10">
             <div>
-              <h1 className="text-3xl sm:text-4xl font-heading font-bold text-chocolate">Dashboard</h1>
+              <h1 className="text-3xl sm:text-4xl font-display font-bold text-ink">Dashboard</h1>
               <p className="text-muted mt-1">Manage your store</p>
             </div>
-            <button onClick={fetchDashboard} className="p-3 rounded-full hover:bg-warm transition-colors duration-300 border border-chocolate/8">
+            <button onClick={fetchDashboard} className="p-3 rounded-full hover:bg-blush transition-colors duration-300 border border-ink/8">
               <RefreshCw className="w-4 h-4 text-muted" strokeWidth={2} />
             </button>
           </div>
@@ -72,10 +72,10 @@ export default function Admin() {
           ].map((stat, i) => (
             <FadeIn key={i} delay={i * 0.08}>
               <div className="bg-white rounded-2xl p-6 sm:p-7 shadow-sm">
-                <div className="w-10 h-10 rounded-full bg-rose-50 flex items-center justify-center mb-4">
+                <div className="w-10 h-10 rounded-full bg-blush flex items-center justify-center mb-4">
                   <stat.icon className="w-5 h-5 text-rose" strokeWidth={1.5} />
                 </div>
-                <p className="text-2xl font-heading font-bold text-chocolate">{stat.value}</p>
+                <p className="text-2xl font-display font-bold text-ink">{stat.value}</p>
                 <p className="text-[11px] font-semibold text-muted/50 uppercase tracking-widest mt-2">{stat.label}</p>
               </div>
             </FadeIn>
@@ -91,15 +91,15 @@ export default function Admin() {
               ) : (
                 <div className="space-y-3">
                   {dashboard?.recent_orders?.map((order) => (
-                    <div key={order.id} className="flex items-center justify-between py-3 border-b border-chocolate/5 last:border-0">
+                    <div key={order.id} className="flex items-center justify-between py-3 border-b border-ink/5 last:border-0">
                       <div>
-                        <p className="text-sm font-semibold text-chocolate">Order #{order.id}</p>
+                        <p className="text-sm font-semibold text-ink">Order #{order.id}</p>
                         <p className="text-[11px] text-muted">${order.total.toFixed(2)}</p>
                       </div>
                       <select
                         value={order.status}
                         onChange={(e) => handleUpdateStatus(order.id, e.target.value)}
-                        className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-chocolate/8 text-muted focus:outline-none focus:border-rose/40 bg-white"
+                        className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-ink/8 text-muted focus:outline-none focus:border-rose/40 bg-white"
                       >
                         <option value="pending">Pending</option>
                         <option value="confirmed">Confirmed</option>
@@ -127,7 +127,7 @@ export default function Admin() {
               </div>
 
               {showAddProduct && (
-                <form onSubmit={handleAddProduct} className="space-y-4 mb-6 p-5 bg-warm rounded-xl">
+                <form onSubmit={handleAddProduct} className="space-y-4 mb-6 p-5 bg-canvas rounded-xl">
                   <input type="text" placeholder="Product name" value={newProduct.name} onChange={(e) => setNewProduct({ ...newProduct, name: e.target.value })}
                     className="input-field" required />
                   <textarea placeholder="Description" value={newProduct.description} onChange={(e) => setNewProduct({ ...newProduct, description: e.target.value })} rows={2}
